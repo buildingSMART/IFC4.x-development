@@ -56,3 +56,11 @@ Scale to be used, when the units of the CRS are not identical to the units of th
 If omitted, the value of 1.0 is assumed.
 If the units of the referenced source location engineering coordinate system are different from the units of the referenced target coordinate system,
 then this attribute must be included and must have the value of the scale from the source to the target units.
+
+## Formal Propositions
+
+### TargetCRSProjected
+_IfcCoordinateOperation_.TargetCRS is of type _IfcProjectedCRS_.
+
+### ValidXAxis
+If both XAxisAbscissa and XAxisOrdinate are present, they must not both be zero; if only one is present, that one must be non-zero.
