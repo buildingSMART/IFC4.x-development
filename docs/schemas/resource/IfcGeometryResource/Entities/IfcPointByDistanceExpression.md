@@ -29,7 +29,7 @@ Figure 3 - Offset directions
 ## Attributes
 
 ### DistanceAlong
-The distance along the basis curve measured as either a _IfcLengthMeasure_ or _IfcParameterValue_.
+The distance along the horizontal projection of the basis curve measured as either a _IfcLengthMeasure_ or _IfcParameterValue_.
 
 ### OffsetLateral
 Offset measured perpendicular to the tangent of the basis curve at DistanceAlong in the plane parallel to the horizontal plane,
@@ -37,12 +37,11 @@ where positive values indicate to the left of the basis curve as facing in the p
 If DistanceAlong coincides with a point of tangential discontinuity (within precision limits), then the tangent of the previous (incoming) segment governs.
 
 ### OffsetVertical
-Offset orthogonal to the tangent of the basis curve at DistanceAlong that lies in the plane spanned by the tangent of the basis curve at DistanceAlong
-and the vertical axis of the curve's context.
+Offset measured vertically from the basis curve at DistanceAlong and parallel to the vertical axis of the curve's context.
 Positive values are in agreement with the positive values of the vertical axis of the curve's context.
 
 ### OffsetLongitudinal
-Offset parallel to the tangent of the basis curve at DistanceAlong after applying OffsetLateral and OffsetVertical.
+Offset parallel to the XY plane of the basis curve's context after applying OffsetLateral and OffsetVertical.
 
 NOTE: This may be used to reach locations for the case of a tangentially discontinuous basis curve that would otherwise be unreachable.
 
