@@ -15,7 +15,7 @@ Use the 'edit on GitHub' button to suggest additional clarifications or typo fix
 
 Copyright © 1996-2024 buildingSMART International Limited. Some rights reserved. Any technical documentation made available by buildingSMART International Limited is the copyrighted work of buildingSMART International Limited and is owned by buildingSMART International Limited.
 The Industry Foundation Classes are published under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Read the [full license text here](https://creativecommons.org/licenses/by-nd/4.0/legalcode).
-For more information please refer to our [IP Policy](https://buildingsmart-1xbd3ajdayi.netdna-ssl.com/wp-content/uploads/2021/06/bSI-Intellectual-Property-Policy.pdf).
+For more information please refer to our [IP Policy](https://app.box.com/s/rg081ahyq1euw8uw6efql6m2fcofm558).
 
 ### No Warranty Notice
 
