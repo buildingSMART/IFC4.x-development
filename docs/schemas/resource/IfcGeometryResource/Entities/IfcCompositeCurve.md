@@ -22,10 +22,10 @@ Then the parameterization of the composite curve is:
 
 
 > NOTE Definition according to ISO 10303-42:
-> A composite curve is a collection of curves joined end-to-end. The individual segments of the curve are themselves defined as composite curve segments. The parameterization of the composite curve is an accumulation of the parametric ranges of the referenced bounded curves. The first segment is parameterized from _0_ to _l~<small>1</small>~_ and for _i__≤__2_, the _i^<small>th</small>^_ segment is parameterized from:
+> A composite curve is a collection of curves joined end-to-end. The individual segments of the curve are themselves defined as composite curve segments. The parameterization of the composite curve is an accumulation of the parametric ranges of the referenced bounded curves. The first segment is parameterized from _0_ to _l~<small>1</small>~_ and for _i_ ≤ _2_, the _i^<small>th</small>^_ segment is parameterized from:
 >
 >> ![formula](../../../../figures/ifccompositecurve-math1.gif)
-> where _l~<small>k</small>~_ is the parametric length (i.e., difference between maximum and minimum parameter values) of the curve underlying the _k^<small>th</small>^_ segment. Let _T_ denote the parameter for the composite curve. Then, if the _i_th segment is not a reparameterised composite curve segment, _T_ is related to the parameter _t~i~_; _t~i0~__≤__t~i~__≤__t~i1~_; for the _i_th segment by the equation:
+> where _l~<small>k</small>~_ is the parametric length (i.e., difference between maximum and minimum parameter values) of the curve underlying the _k^<small>th</small>^_ segment. Let _T_ denote the parameter for the composite curve. Then, if the _i_th segment is not a reparameterised composite curve segment, _T_ is related to the parameter _t~i~_; _t~i0~_ ≤ _t~i~_ ≤ _t~i1~_; for the _i_th segment by the equation:
 >
 >> ![formula](../../../../figures/ifccompositecurve-math2.gif) if _Segments[i].SameSense_ = TRUE;
 > or by the equation:
