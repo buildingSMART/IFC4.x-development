@@ -4,9 +4,9 @@ The _IfcRectangularTrimmedSurface_ is a surface created by bounding its _BasisSu
 <!-- end of short definition -->
 
 > NOTE Definition according to ISO/CD 10303-42:1992
-> The trimmed surface is a simple bounded surface in which the boundaries are the constant parametric lines _u_~1~ = u1, _u_~2~ = u2, _v_~1~ = v1 and _v_~2~ = v2. All these values shall be within the parametric range of the referenced surface. Cyclic properties of the parameter range are assumed. The rectangular trimmed surface inherits its parameterization directly from the basis surface and has parameter ranges from 0 to |_u_~2~ - _u_~1~| and 0 to|_v_~2~-_v_~1~|.
+> The trimmed surface is a simple bounded surface in which the boundaries are the constant parametric lines _u_<sub>1</sub> = u1, _u_<sub>2</sub> = u2, _v_<sub>1</sub> = v1 and _v_<sub>2</sub> = v2. All these values shall be within the parametric range of the referenced surface. Cyclic properties of the parameter range are assumed. The rectangular trimmed surface inherits its parameterization directly from the basis surface and has parameter ranges from 0 to |_u_<sub>2</sub> - _u_<sub>1</sub>| and 0 to|_v_<sub>2</sub>-_v_<sub>1</sub>|.
 
-> NOTE If the surface is closed in a given parametric direction, the values of _u_~2~ or _v_~2~ may require to be increased by the cyclic range.
+> NOTE If the surface is closed in a given parametric direction, the values of _u_<sub>2</sub> or _v_<sub>2</sub> may require to be increased by the cyclic range.
 
 > EXAMPLE 370 degrees is equivalent to 10 degrees, for those surfaces whose parametric form is defined using circular functions (sine and cosine).
 

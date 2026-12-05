@@ -4,7 +4,7 @@ The _IfcPoint_ is the abstract generalisation of all point representations withi
 <!-- end of short definition -->
 
 > NOTE Definition according to ISO/CD 10303-42:1992
-> A point is a location in some real Cartesian coordinate space R^m^, for m = 1, 2 or 3.
+> A point is a location in some real Cartesian coordinate space R<sup>m</sup>, for m = 1, 2 or 3.
 
 > NOTE Entity adapted from **point** in ISO 10303-42.
 

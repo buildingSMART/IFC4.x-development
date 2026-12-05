@@ -22,10 +22,10 @@ At least one of these shall be specified at each end of the curve. The _SenseAgr
 >
 > The _IfcTrimmedCurve_ has a parameterization which is inherited from the particular basis curve reference. More precisely the parameter s of the trimmed curve is derived from the parameter of the basis curve as follows:
 >
-> * if _SenseAgreement_ is TRUE: _s = t - t~1~_
-> * if _SenseAgreement_ is FALSE: _s = t~2~ - t_
+> * if _SenseAgreement_ is TRUE: _s = t - t<sub>1</sub>_
+> * if _SenseAgreement_ is FALSE: _s = t<sub>2</sub> - t_
 
-In the above equations t~1~ is the value given by _Trim1_ or the parameter value corresponding to point 1 and t~2~ is the value given by _Trim2_ or the parameter value corresponding to point 2. The resultant _IfcTrimmedCurve_ has a parameter ranging from 0 at the first trimming point to |t~2~ - t~1~| at the second trimming point.
+In the above equations t<sub>1</sub> is the value given by _Trim1_ or the parameter value corresponding to point 1 and t<sub>2</sub> is the value given by _Trim2_ or the parameter value corresponding to point 2. The resultant _IfcTrimmedCurve_ has a parameter ranging from 0 at the first trimming point to |t<sub>2</sub> - t<sub>1</sub>| at the second trimming point.
 >
 >> NOTE In case of a closed curve, it may be necessary to increment t1 or t2 by the parametric length for consistency with the sense flag.
 
