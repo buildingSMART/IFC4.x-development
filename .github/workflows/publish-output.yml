@@ -24,6 +24,7 @@ jobs:
       TRANSLATIONS_SRC_DIR: ${{ github.workspace }}/translations/translations
       TRANSLATIONS_BUILD_DIR: ${{ github.workspace }}/translations-build
       PO_HASH_PATH: ${{ github.workspace }}/translations-build/po_hash_map.json
+      PYTHONHASHSEED: "0"
       PYTHONUNBUFFERED: "1"
 
     steps:
@@ -54,6 +55,17 @@ jobs:
           path: ifc43
           fetch-depth: 0
 
+      # The tooling lives in its own repository and is checked out where code/
+      # used to be, so paths and working directories stay the same.
+      - name: Check out tooling
+        uses: actions/checkout@v4
+        with:
+          repository: buildingSMART/IFC4.x-tooling
+          ref: main
+          path: ifc43/code
+          fetch-depth: 1
+          persist-credentials: false
+
       - name: Capture source commit message
         working-directory: ifc43
         shell: bash
@@ -62,6 +74,8 @@ jobs:
           {
             echo "SOURCE_COMMIT_MESSAGE<<EOF"
             git log -1 --pretty=%B
+            echo
+            echo "Tooling: $(git -C code rev-parse --short HEAD)"
             echo "EOF"
           } >> "$GITHUB_ENV"
 
@@ -124,6 +138,15 @@ jobs:
         run: |
           set -euxo pipefail
           python -m generators ../schemas/ifc4x3_add2.uml --output ../output
+
+      # The change log compares with the earlier IFC releases. They are published in
+      # Standards-builds, which is checked out above as the output repository.
+      - name: Fetch earlier IFC releases
+        working-directory: ifc43/code
+        shell: bash
+        run: |
+          set -euxo pipefail
+          python fetch_reference_schemas.py .. ../../output-repo
 
       - name: Determine EXPRESS parse cache key
         id: parse-cache-key
