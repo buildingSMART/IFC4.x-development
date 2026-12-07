@@ -19,21 +19,21 @@ The _IfcToroidalSurface_ is a bounded elementary surface. It is constructed by c
 >
 >
 
-_**σ**(u,v)_ = **C** + _(R + r_cos _v_)((cos_u_)**x** + (sin _u_))**y**) + _r_(sin_v_))**z**
+_**σ**(u,v)_ = **C** + (_R_ + _r_ cos _v_)((cos _u_)**x** + (sin _u_)**y**) + _r_(sin _v_)**z**
 
 where the parametrisation range is _0 ≤ u, v ≤ 360_ degrees. _u_ and _v_ are angular parameters and when numerical values are specified they shall use the current units for plane angle measure.
 
 In the placement coordinate system defined above, the surface is represented by the equation _S_ = 0, where
 
-> _S(x, y, z) = x^2^ + y^2^ + z^2^ -2R√(x^2^+y^2^) - r^2^ + R^2^._
+> _S(x, y, z) = x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup> -2R√(x<sup>2</sup>+y<sup>2</sup>) - r<sup>2</sup> + R<sup>2</sup>._
 
 The positive direction of the normal to the surface at any point on the surface is given by
 
-> _( S~x~, S~y~, S~z~ )._
+> _( S<sub>x</sub>, S<sub>y</sub>, S<sub>z</sub> )._
 
 The unit normal is given by
 
-> **N**_(u,v)_ = cos_v_((cos _u_)**x** + (sin _u_)**y**) + (sin _v_)**z**.
+> **N**_(u,v)_ = cos _v_((cos _u_)**x** + (sin _u_)**y**) + (sin _v_)**z**.
 
 The sense of this normal is away from the nearest point on the circle of radius _R_ with centre **C**. A manifold surface will be produced if the major radius is greater than the minor radius. If this condition is not fulfilled, the resulting surface will be self-intersecting.
 

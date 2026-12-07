@@ -8,8 +8,8 @@ The two vectors act as a two dimensional repeat factor that determines eight new
 > NOTE Definition according to ISO 10303-46:
 > The fill area style tiles defines a two dimensional tile to be used for the filling of annotation fill areas or other closed regions. The content of a tile is defined by the tile set, and the placement of each tile determined by the filling pattern which indicates how to place tiles next to each other. Tiles or parts of tiles outside of the annotation fill area or closed region shall be clipped at the of the area or region.
 
-> _I + k~1~\* R~1~ +
-k~2~\* R~2~_   _k~1~,k~2~_= -1,0,1 , ![formula](../../../../figures/ifcfillareastyletilesymbolwithstyle_fig1.gif)
+> _I + k<sub>1</sub>\* R<sub>1</sub> +
+k<sub>2</sub>\* R<sub>2</sub>_   _k<sub>1</sub>,k<sub>2</sub>_= -1,0,1 , ![formula](../../../../figures/ifcfillareastyletilesymbolwithstyle_fig1.gif)
 >
 
 Figure 1 shows the use of a vector for hatch line distances

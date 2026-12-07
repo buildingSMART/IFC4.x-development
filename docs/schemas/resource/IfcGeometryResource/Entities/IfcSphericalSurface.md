@@ -24,10 +24,10 @@ The _IfcSphericalSurface_ is a bounded elementary surface. The inherited _Positi
 >
 > In the placement coordinate system defined above, the surface is represented by the equation _S_ = 0, where
 >
->> _S(x, y, z) = x^2^ + y^2^ + z^2^ - R^2^._
+>> _S(x, y, z) = x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup> - R<sup>2</sup>._
 > The positive direction of the normal to the surface at any point on the surface is given by
 >
->> _(S~x~, S~y~, S~z~ )._
+>> _(S<sub>x</sub>, S<sub>y</sub>, S<sub>z</sub> )._
 > The unit normal is given by
 >
 >> **N**_(u,v)_ = cos _v_((cos _u_)**x** + (sin _u_)**y**) + (sin _v_)**z**,
