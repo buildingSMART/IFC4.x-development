@@ -18,7 +18,7 @@ The local placement for _IfcFeatureElementSubtraction_ is defined in its superty
 ## Attributes
 
 ### VoidsElements
-Reference to the _Voids_ Relationship that uses this Opening Element to create a void within an Element. The Opening Element can only be used to create a single void within a single Element.
+Reference to the _Voids_ Relationship that uses this Opening Element to create a void within an Element. The Opening Element can only be used to create a single void within a single Element, but when the Element is decomposed into parts using a decomposition relationship, voids applied to the whole should be applied to its children.
 
 ## Formal Propositions
 
