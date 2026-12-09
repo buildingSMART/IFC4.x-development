@@ -1,4 +1,4 @@
-name: Publish IFC4.3 Output
+name: Publish IFC Output
 
 on:
   workflow_dispatch:
@@ -9,16 +9,70 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: publish-ifc-output-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
-  publish:
+  configure:
     if: ${{ github.server_url == 'https://github.com' && github.repository == 'buildingSMART/IFC4.x-development' }}
     runs-on: ubuntu-22.04
-    timeout-minutes: 120
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - name: Check out build configuration
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            version.json
+            code/version.json
+          sparse-checkout-cone-mode: false
+
+      - name: Configure publication matrix
+        id: matrix
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          # Newer branches keep configuration at the root, alongside external tooling.
+          version_path = Path('version.json')
+          if not version_path.is_file():
+              version_path = Path('code/version.json')
+          with version_path.open(encoding='utf-8') as source:
+              config = json.load(source)
+          targets = [{'edition': 'main'}]
+          # A configured PR repository enables the additional preview build.
+          repository = config.get('preview_pr_repository')
+          if repository:
+              label = config.get('preview_pr_label')
+              if not isinstance(repository, str) or not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repository):
+                  raise ValueError('preview_pr_repository must be owner/repository')
+              if not isinstance(label, str) or not label.strip():
+                  raise ValueError('preview_pr_label must be nonempty')
+              targets.append({'edition': 'preview', 'repository': repository, 'label': label})
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              print('matrix=' + json.dumps({'include': targets}), file=output)
+          PY
+
+  publish:
+    needs: configure
+    if: ${{ github.server_url == 'https://github.com' && github.repository == 'buildingSMART/IFC4.x-development' }}
+    name: Publish ${{ matrix.edition }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      # Both targets push to the same output branch. Check it out afresh per job.
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.configure.outputs.matrix) }}
     env:
       REPO_DIR: ${{ github.workspace }}/ifc43
       TRANSLATIONS_SRC_DIR: ${{ github.workspace }}/translations/translations
@@ -26,6 +80,7 @@ jobs:
       PO_HASH_PATH: ${{ github.workspace }}/translations-build/po_hash_map.json
       PYTHONHASHSEED: "0"
       PYTHONUNBUFFERED: "1"
+      EDITION: ${{ matrix.edition }}
 
     steps:
       - name: Set target site directory
@@ -35,10 +90,10 @@ jobs:
 
           case "${GITHUB_REF_NAME}" in
             ifc4.3-main)
-              echo "TARGET_SITE_DIR=${GITHUB_WORKSPACE}/output-repo/IFC/DEV/IFC4_3/HTML" >> "$GITHUB_ENV"
+              site=IFC4_3
               ;;
             ifc4.4-main)
-              echo "TARGET_SITE_DIR=${GITHUB_WORKSPACE}/output-repo/IFC/DEV/IFC4_4/HTML" >> "$GITHUB_ENV"
+              site=IFC4_4
               ;;
             *)
               echo "Unsupported branch: ${GITHUB_REF_NAME}"
@@ -46,12 +101,17 @@ jobs:
               ;;
           esac
 
-          # edit links follow the published branch; the preview's edits go to main
-          echo "REPO_BRANCH=${GITHUB_REF_NAME/%-preview/-main}" >> "$GITHUB_ENV"
+          if [[ "$EDITION" == preview ]]; then
+            site="${site}_PREVIEW"
+          fi
+          echo "TARGET_SITE_DIR=${GITHUB_WORKSPACE}/output-repo/IFC/DEV/${site}/HTML" >> "$GITHUB_ENV"
+          # Both editions link edits back to the source main branch.
+          echo "REPO_BRANCH=${GITHUB_REF_NAME}" >> "$GITHUB_ENV"
 
       - name: Check out source repository
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.sha }}
           path: ifc43
           fetch-depth: 0
 
@@ -131,6 +191,44 @@ jobs:
           mkdir -p `python3 -c 'import site; print(site.getusersitepackages())'`
           unzip -d `python3 -c 'import site; print(site.getusersitepackages())'` /tmp/ifcopenshell_python.zip
           rm /tmp/ifcopenshell_python.zip
+
+      - name: Merge preview PRs locally
+        if: matrix.edition == 'preview'
+        working-directory: ifc43
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_PR_REPOSITORY: ${{ matrix.repository }}
+          PREVIEW_PR_LABEL: ${{ matrix.label }}
+          BOT_EMAIL: ${{ secrets.BSI_BOT_EMAIL }}
+        run: |
+          set -euxo pipefail
+          git remote add upstream "https://github.com/${PREVIEW_PR_REPOSITORY}.git"
+          python code/tools/git_ifc.py install --remote upstream
+          # Keep the merge-driver association local to this checkout.
+          echo 'schemas/*.uml merge=ifc-xmi' >> "$(git rev-parse --git-path info/attributes)"
+          git config user.name "bSI-Bot"
+          git config user.email "$BOT_EMAIL"
+          git ifc pr merge --auto --stop-on-failure --all-prs --codes-only --label "$PREVIEW_PR_LABEL" --remote upstream
+
+      - name: Set preview publication status
+        if: matrix.edition == 'preview'
+        working-directory: ifc43
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Set this after merging: the merge tool requires a clean worktree.
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path('version.json')
+          if not path.is_file():
+              path = Path('code/version.json')
+          config = json.loads(path.read_text(encoding='utf-8'))
+          config['status'] = 'PREVIEW'
+          path.write_text(json.dumps(config, indent=4) + '\n', encoding='utf-8')
+          PY
 
       - name: Generate EXPRESS, XSD, property sets, JSON and bSDD
         working-directory: ifc43/code
