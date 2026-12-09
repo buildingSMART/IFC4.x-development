@@ -5,7 +5,7 @@ _IfcPropertyTableValue_ is a property with a value range defined by a property o
 
 The _IfcPropertyTableValue_ defines a defining/defined property value combination for which the property name, the table with defining and defined values with measure type (and optional the units for defining and defined values) are given.
 
-> NOTE The _IfcPropertyTableValue_ only captures properties that can be expressed by a table with two columns. Use IfcPropertyReferenceValue with the PropertyReference being an IfcTable to express all those properties that require a table with tree or more columns.
+> NOTE The _IfcPropertyTableValue_ only captures properties that can be expressed by a table with two columns. Use IfcPropertyReferenceValue with the PropertyReference being an IfcTable to express all those properties that require a table with three or more columns.
 
 The units are handled by the _DefiningUnit_ and _DefinedUnit_ attributes, see Table 1 for an example of a table value property:
 
