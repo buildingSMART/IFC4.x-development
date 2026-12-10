@@ -1,19 +1,25 @@
-# IFC 4.3.2.timestamp
+# IFC 4.4.x
 
 ## Content
 
-This is the **latest** available documentation of the IFC 4.3.2.0 specification. 
-The structure and semantic contents of this are **[exactly the same as the ISO IFC 4.3](https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/)** but with additional examples and clarifications in the documentation. It may also contain typo fixes.
-This is a further elaboration of the ISO release without changes to the schema and specification.
+{% if is_preview %}
+**This is not the IFC 4.4 standard**. This is a preview of the IFC 4.4.x specification - with pending pull requests applied ahead of review. It is an evolution of the IFC 4.3_ADD2 (ISO 16739-1:2024).
+{% else %}
+This is the **latest available, work-in-progress** documentation of the IFC 4.4.x specification. It is an evolution of the IFC 4.3_ADD2 (ISO 16739-1:2024).
+{% endif %}
 
-<img src="../../../assets/img/Dongping.jpg" width="800">
+<img src="../../../figures/ifc4_4_cover.jpg" width="800">
 
-For those interested in contributing: this html is automatically generated from the latest published [XMI](https://github.com/{{ target_repo }}/tree/{{ branch }}/schemas) (with the IFC schema) and [Markdown content](https://github.com/{{ target_repo }}/tree/{{ branch }}/docs) (with the definitions and documentations).
-Use the 'edit on GitHub' button to suggest additional clarifications or typo fixes. Structural changes to the specification or semantic definitions are not allowed. Those are possible in the next version of IFC.
+## Contributing
+{% if not is_preview %}
+For those interested in contributing, use the `edit on GitHub` button to suggest changes.
+
+{% endif %}
+This HTML is automatically generated from the latest published source files, namely: [UML IFC schema files](https://github.com/{{ target_repo }}/tree/{{ branch }}/schemas) and [Markdown content](https://github.com/{{ target_repo }}/tree/{{ branch }}/docs) (with the definitions and documentations).
 
 ## Copyright
 
-Copyright © 1996-2024 buildingSMART International Limited. Some rights reserved. Any technical documentation made available by buildingSMART International Limited is the copyrighted work of buildingSMART International Limited and is owned by buildingSMART International Limited.
+Copyright © 1996-2026 buildingSMART International Limited. Some rights reserved. Any technical documentation made available by buildingSMART International Limited is the copyrighted work of buildingSMART International Limited and is owned by buildingSMART International Limited.
 The Industry Foundation Classes are published under Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0). Read the [full license text here](https://creativecommons.org/licenses/by-nd/4.0/legalcode).
 For more information please refer to our [IP Policy](https://app.box.com/s/rg081ahyq1euw8uw6efql6m2fcofm558).
 
