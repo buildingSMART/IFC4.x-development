@@ -1,9 +1,11 @@
 {
-    "version": [4,3,2,0],
+    "version": [4,4,0,0],
     "@status-options": {
         "PREVIEW": "⚠ Preview version - backwards incompatible changes are likely",
         "DEVELOPMENT": "⚠ buildingSMART Working Draft. All content is under development.",
         "OFFICIAL": "✓ Official release"
     },
-    "status": "DEVELOPMENT"
+    "status": "DEVELOPMENT",
+    "preview_pr_repository": "buildingSMART/IFC4.x-development",
+    "preview_pr_label": "tunnel-ready-for-review"
 }
