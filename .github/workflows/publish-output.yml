@@ -209,7 +209,8 @@ jobs:
           echo 'schemas/*.uml merge=ifc-xmi' >> "$(git rev-parse --git-path info/attributes)"
           git config user.name "bSI-Bot"
           git config user.email "$BOT_EMAIL"
-          git ifc pr merge --auto --stop-on-failure --all-prs --codes-only --label "$PREVIEW_PR_LABEL" --remote upstream
+          # Retain deletion of the old code/ tree when replaying older PRs.
+          git ifc pr merge --auto --ignore-conflict-dir code/ --stop-on-failure --all-prs --codes-only --label "$PREVIEW_PR_LABEL" --remote upstream
 
       - name: Set preview publication status
         if: matrix.edition == 'preview'
