@@ -182,3 +182,7 @@ When you finish reviewing a PR, GitHub may ask you to choose one of these option
 * [How to create a pull request in 4 min](https://www.youtube.com/watch?v=nCKdihvneS0)
 * [How to Review a Pull Request in GitHub the RIGHT Way](https://www.youtube.com/watch?v=lSnbOtw4izI)
 * [5 Tips for Reviewing a GitHub Pull Request](https://www.youtube.com/watch?v=nP9Y72HQNaA)
+
+## I need Help
+
+If you have questions or can't find something, reach out to <technical@buildingsmart.org>
