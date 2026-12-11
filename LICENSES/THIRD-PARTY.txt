@@ -1,0 +1,7 @@
+# Third-party material
+
+This repository does not bundles third-party material under its own licenses.
+
+# Third-party trademarks
+
+No third-party trademarks included in this repository.

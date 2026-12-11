@@ -12,6 +12,7 @@ GitHub is a cloud-based platform to store, manage, and collaborate primarily on 
 * [Submitting changes with Pull Requests](#submitting-changes-with-pull-reqests)
 * [Reviewing and commenting a pull request](#reviewing-and-commenting-a-pull-request)
 * [Useful video-instructions](#useful-video-instructions)
+* [I need Help](#i-need-help)
 
 ## How we use GitHub
 
@@ -24,8 +25,8 @@ The two most important GitHub features for contributing are:
 
 ## Glossary
 
-| Term                   | Definition                                                                                                                                                                          |
-|------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Term               | Definition                                                                                                                                                                          |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Repository** (Repo)  | A project stored in GitHub containing files, folders, code, documentation, issues, and history.                                                                                     |
 | **Git**                | A distributed version control system used to track changes to files over time.                                                                                                      |
 | **GitHub**             | A web platform for hosting Git repositories and collaborating on software and documentation projects.                                                                               |
@@ -45,8 +46,8 @@ The two most important GitHub features for contributing are:
 | **Clone**              | A local copy of a repository downloaded from GitHub to a computer.                                                                                                                  |
 | **Merge**              | The action of incorporating changes from one branch into another.                                                                                                                   |
 | **Merge Conflict**     | A situation where Git cannot automatically combine changes because the same content was modified differently.                                                                       |
-| **Code Contributor**   | A person who has contributed commits that are included in the repository history. In a broader sense, may also refer to people contributing reviews, documentation, or discussions. |
-| **Maintainer**         | A person responsible for managing the repository, reviewing contributions and approving changes.                                                                                    |
+| **Code Contributor**        | A person who has contributed commits that are included in the repository history. In a broader sense, may also refer to people contributing reviews, documentation, or discussions. |
+| **Maintainer**         | A person responsible for managing the repository, reviewing contributions and approving changes.                                                                            |
 | **Tag**                | A named reference to a specific commit, commonly used to mark releases.                                                                                                             |
 | **Version**            | A numbered release of a project, such as `v1.0.0`.                                                                                                                                  |
 | **Workflow**           | An automated process executed by GitHub Actions.                                                                                                                                    |
