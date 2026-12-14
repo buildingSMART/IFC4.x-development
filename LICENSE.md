@@ -1,6 +1,6 @@
 # Copyright Notice
 
-Copyright © 1996-2026 buildingSMART International Limited.
+Copyright © buildingSMART International Limited.
 
 Any technical documentation made available by buildingSMART International Limited is owned and copyrighted by buildingSMART International Limited. It may be photocopied, used in software development, or translated into another computer language without prior written consent from buildingSMART International Limited, provided that full attribution is given. Prior written consent is required if changes are made to the technical specification.
 
