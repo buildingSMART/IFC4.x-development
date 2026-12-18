@@ -16,6 +16,9 @@ A composition of mineralic or other materials used to fill jointing gaps and pos
 ### WELD
 A weld seam between parts of metallic material or other suitable materials.
 
+### BEND
+A connection between two or more parts of a fabricated component formed by bending or folding the material, typically during a manufacturing process.
+
 ### USERDEFINED
 User-defined fastener.
 
