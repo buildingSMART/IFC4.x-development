@@ -282,6 +282,13 @@ jobs:
           set -euxo pipefail
           python mvd_csv_to_json.py ../schemas
 
+      - name: Validate concept templates
+        working-directory: ifc43/code
+        shell: bash
+        run: |
+          set -euxo pipefail
+          python validate_templates.py ../docs/templates
+
       - name: Generate mvdXML
         working-directory: ifc43/code
         shell: bash
