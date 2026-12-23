@@ -9,7 +9,7 @@ Earthworks Cuttings represent a voiding of an existing or constructed Earthen el
 concept {
     IfcElement:HasOpenings -> IfcRelVoidsElement:RelatingBuildingElement
     IfcRelVoidsElement:RelatedOpeningElement -> IfcEarthworksCut
-    IfcEarthworksCut:FillsVoids -> IfcRelFillsElement:RelatedBuildingElement
+    IfcEarthworksCut:HasFillings -> IfcRelFillsElement:RelatingOpeningElement
     IfcEarthworksCut:PredefinedType -> IfcEarthworksCutTypeEnum
     IfcRelFillsElement:RelatedBuildingElement -> IfcCourse
     IfcRelFillsElement:RelatedBuildingElement -> IfcDeepFoundation
