@@ -8,7 +8,7 @@ concept {
     IfcFillAreaStyle:Name -> IfcLabel
     IfcFillAreaStyle:FillStyles -> IfcColourRgb
     IfcFillAreaStyle:FillStyles -> IfcFillAreaStyleHatching
-    IfcFillAreaStyle:ModelorDraughting -> IfcBoolean
+    IfcFillAreaStyle:ModelOrDraughting -> IfcBoolean
     IfcFillAreaStyleHatching:HatchLineAppearance -> IfcCurveStyle
     IfcFillAreaStyleHatching:StartOfNextHatchLine -> IfcVector
     IfcFillAreaStyleHatching:PointOfReferenceHatchLine -> IfcCartesianPoint_0
