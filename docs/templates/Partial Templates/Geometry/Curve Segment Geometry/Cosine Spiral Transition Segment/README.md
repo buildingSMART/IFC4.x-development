@@ -13,6 +13,6 @@ concept {
     IfcCurveSegment:SegmentStart -> IfcLengthMeasure_0
     IfcCurveSegment:SegmentLength -> IfcLengthMeasure_1
     IfcCosineSpiral:CosineTerm -> IfcLengthMeasure
-    IfcCosineSpiral:ConstantTerm -> IfcReal
+    IfcCosineSpiral:ConstantTerm -> IfcLengthMeasure_2
 }
 ```

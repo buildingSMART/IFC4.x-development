@@ -10,7 +10,7 @@ concept {
     IfcCurveSegment:ParentCurve -> IfcSeventhOrderPolynomialSpiral
     IfcCurveSegment:SegmentStart -> IfcLengthMeasure_0
     IfcCurveSegment:SegmentLength -> IfcLengthMeasure_1
-    IfcSeventhOrderPolynomialSpiral:ConstantTerm -> IfcReal
+    IfcSeventhOrderPolynomialSpiral:ConstantTerm -> IfcLengthMeasure_6
     IfcSeventhOrderPolynomialSpiral:QuadraticTerm -> IfcLengthMeasure_0
     IfcSeventhOrderPolynomialSpiral:CubicTerm -> IfcLengthMeasure_1
     IfcSeventhOrderPolynomialSpiral:QuarticTerm -> IfcLengthMeasure_2

@@ -19,7 +19,7 @@ concept {
     IfcCurveSegment:SegmentLength -> IfcLengthMeasure_1
     IfcSecondOrderPolynomialSpiral:QuadraticTerm -> IfcLengthMeasure_0
     IfcSecondOrderPolynomialSpiral:LinearTerm -> IfcLengthMeasure_1
-    IfcSecondOrderPolynomialSpiral:ConstantTerm -> IfcReal
+    IfcSecondOrderPolynomialSpiral:ConstantTerm -> IfcLengthMeasure_2
     IfcSecondOrderPolynomialSpiral:QuadraticTerm[binding="QuadraticTerm"]
     IfcSecondOrderPolynomialSpiral:LinearTerm[binding="LinearTerm"]
     IfcSecondOrderPolynomialSpiral:ConstantTerm[binding="Constant"]
