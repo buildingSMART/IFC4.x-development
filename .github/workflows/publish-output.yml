@@ -187,10 +187,38 @@ jobs:
           python -m pip install typing_extensions lark
           
           # get a recent ifcopenshell 0.8 build with the latest ifcopenshell.mvd changes
+          # we later overwrite it with a fresh clone of the MVD module
           curl --silent --show-error --retry 5 -o /tmp/ifcopenshell_python.zip https://s3.amazonaws.com/ifcopenshell-builds/ifcopenshell-python-`python3 -c 'import sys;print("".join(map(str, sys.version_info[0:2])))'`-v0.8.6-f8da61b-linux64.zip
           mkdir -p `python3 -c 'import site; print(site.getusersitepackages())'`
           unzip -d `python3 -c 'import site; print(site.getusersitepackages())'` /tmp/ifcopenshell_python.zip
           rm /tmp/ifcopenshell_python.zip
+
+      - name: Check out updated MVD module
+        uses: actions/checkout@v4
+        with:
+          repository: opensourceBIM/python-mvdxml
+          ref: 5a178538d5db26546fd837c321c47c6aa23c8b72
+          path: python-mvdxml
+          persist-credentials: false
+
+      - name: Overwrite and verify IfcOpenShell MVD module
+        shell: bash
+        run: |
+          set -euxo pipefail
+          python - <<'PY'
+          import shutil
+          from pathlib import Path
+
+          import ifcopenshell
+
+          source = Path('python-mvdxml').resolve()
+          target = Path(ifcopenshell.__file__).resolve().parent / 'mvd'
+          # Replace the bundled submodule, including any obsolete files.
+          if target.exists():
+              shutil.rmtree(target)
+          shutil.copytree(source, target, ignore=shutil.ignore_patterns('.git', '__pycache__'))
+          print(f'Installed MVD module from {source} into {target}')
+          PY
 
       - name: Merge preview PRs locally
         if: matrix.edition == 'preview'
